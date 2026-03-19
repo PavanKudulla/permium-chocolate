@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium artisan chocolate handcrafted in small batches from single-origin cacao. Experience the world's finest luxury chocolate.">
+  <title>Maison Cacao — Premium Artisan Chocolate</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================
+       HEADER / NAVIGATION
+       ============================ -->
+  <header class="header" id="header" role="banner">
+    <div class="container header__inner">
+      <a href="#" class="header__logo" aria-label="Maison Cacao Home">
+        Maison <span>Cacao</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Main Navigation">
+        <a href="#hero" class="header__nav-link header__nav-link--active">Home</a>
+        <a href="#story" class="header__nav-link">Our Story</a>
+        <a href="#features" class="header__nav-link">Chocolate</a>
+        <a href="#products" class="header__nav-link">Collections</a>
+        <a href="#cta" class="header__nav-link">Journal</a>
+        <a href="#footer" class="header__nav-link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="header__cart" aria-label="Shopping Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="header__cart-count">2</span>
+        </button>
+
+        <button class="header__hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile Navigation">
+    <a href="#hero" class="mobile-nav__link">Home</a>
+    <a href="#story" class="mobile-nav__link">Our Story</a>
+    <a href="#features" class="mobile-nav__link">Chocolate</a>
+    <a href="#products" class="mobile-nav__link">Collections</a>
+    <a href="#cta" class="mobile-nav__link">Journal</a>
+    <a href="#footer" class="mobile-nav__link">Contact</a>
+  </div>
+
+  <!-- ============================
+       HERO SECTION
+       ============================ -->
+  <section class="hero-sequence" id="hero" aria-label="Hero Banner">
+    <div class="hero-sequence__sticky">
+      <canvas class="hero-sequence__canvas" id="heroCanvas"></canvas>
+      <div class="hero-sequence__content" id="heroContent">
+        <p class="hero__label">Artisan Chocolate Since 1897</p>
+        <h1 class="hero__title">Crafted for the Purest Indulgence</h1>
+        <p class="hero__subtitle">Single-origin chocolate handcrafted in small batches using ethically sourced cacao from the finest plantations around the world.</p>
+        <div class="hero__scroll-indicator" aria-hidden="true">
+          <span>Scroll to Explore</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       BRAND STORY SECTION
+       ============================ -->
+  <section class="story" id="story" aria-label="Our Heritage">
+    <div class="container">
+      <div class="story__grid">
+        <div class="story__image-wrapper reveal">
+          <img
+            class="story__image"
+            src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+            alt="Artisan chocolate making process — hand-tempering fine cacao"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="story__content reveal">
+          <p class="section-label">Our Heritage</p>
+          <h2>A Legacy of Artisanal Excellence</h2>
+          <div class="divider" style="margin: 20px 0;"></div>
+          <p>
+            For over a century, Maison Cacao has been dedicated to the art of fine chocolate making. Our journey begins in the lush cacao farms of Madagascar, Ecuador, and Ghana — where we cultivate direct relationships with farming communities committed to sustainable agriculture.
+          </p>
+          <p>
+            Every bar begins with hand-selected, single-origin cacao beans, slow-roasted in small batches to unlock their deepest flavors. Our master chocolatiers then guide each creation through a meticulous process of conching, tempering, and molding — ensuring every piece carries the essence of true craftsmanship.
+          </p>
+          <blockquote class="story__quote">
+            "Chocolate is not simply made. It is cultivated, respected, and crafted — one bean at a time."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       BRAND PILLARS / FEATURES
+       ============================ -->
+  <section class="features" id="features" aria-label="Our Pillars">
+    <div class="container">
+      <p class="section-label">Why Maison Cacao</p>
+      <h2>The Pillars of Our Craft</h2>
+      <div class="divider divider--dark"></div>
+
+      <div class="features__grid">
+        <article class="feature-card reveal" aria-label="Ethically Sourced">
+          <span class="feature-card__icon" aria-hidden="true">🌿</span>
+          <h3 class="feature-card__title">Ethically Sourced</h3>
+          <p class="feature-card__text">Direct trade partnerships with farming communities ensure fair wages and sustainable cultivation practices across every origin.</p>
+        </article>
+
+        <article class="feature-card reveal" aria-label="Single Origin Cacao">
+          <span class="feature-card__icon" aria-hidden="true">🫘</span>
+          <h3 class="feature-card__title">Single Origin Cacao</h3>
+          <p class="feature-card__text">Each collection features beans from a single estate, preserving the unique terroir and flavor profile of its origin.</p>
+        </article>
+
+        <article class="feature-card reveal" aria-label="Artisan Crafted">
+          <span class="feature-card__icon" aria-hidden="true">✋</span>
+          <h3 class="feature-card__title">Artisan Crafted</h3>
+          <p class="feature-card__text">Our master chocolatiers hand-temper, hand-mold, and hand-finish every creation with decades of refined expertise.</p>
+        </article>
+
+        <article class="feature-card reveal" aria-label="Small Batch Production">
+          <span class="feature-card__icon" aria-hidden="true">🍫</span>
+          <h3 class="feature-card__title">Small Batch Production</h3>
+          <p class="feature-card__text">Limited production runs guarantee freshness, consistency, and an unparalleled depth of flavor in every piece.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PRODUCT SHOWCASE
+       ============================ -->
+  <section class="products" id="products" aria-label="Our Collections">
+    <div class="container">
+      <p class="section-label">The Collection</p>
+      <h2>Signature Chocolates</h2>
+      <div class="divider"></div>
+
+      <div class="products__grid">
+
+        <!-- Product 1 -->
+        <article class="product-card reveal" aria-label="Dark 70% Madagascar">
+          <div class="product-card__image-wrapper">
+            <img
+              class="product-card__image"
+              src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=500&q=80"
+              alt="Dark 70% Madagascar chocolate bar"
+              loading="lazy"
+            >
+            <span class="product-card__badge">Best Seller</span>
+            <div class="product-card__quick-add">
+              <button class="btn btn--primary" aria-label="Add Dark 70% Madagascar to cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Single Origin</p>
+            <h3 class="product-card__name">Dark 70% Madagascar</h3>
+            <p class="product-card__desc">Rich, fruity notes with hints of red berries and citrus zest.</p>
+            <p class="product-card__price">$24.00</p>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card reveal" aria-label="Sea Salt Caramel Truffle">
+          <div class="product-card__image-wrapper">
+            <img
+              class="product-card__image"
+              src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80"
+              alt="Sea Salt Caramel Truffle box"
+              loading="lazy"
+            >
+            <div class="product-card__quick-add">
+              <button class="btn btn--primary" aria-label="Add Sea Salt Caramel Truffle to cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Truffles</p>
+            <h3 class="product-card__name">Sea Salt Caramel Truffle</h3>
+            <p class="product-card__desc">Velvety ganache with Guérande sea salt and burnt caramel.</p>
+            <p class="product-card__price">$32.00</p>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card reveal" aria-label="Hazelnut Praline Bar">
+          <div class="product-card__image-wrapper">
+            <img
+              class="product-card__image"
+              src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=500&q=80"
+              alt="Hazelnut Praline chocolate bar"
+              loading="lazy"
+            >
+            <span class="product-card__badge">New</span>
+            <div class="product-card__quick-add">
+              <button class="btn btn--primary" aria-label="Add Hazelnut Praline Bar to cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Bars</p>
+            <h3 class="product-card__name">Hazelnut Praline Bar</h3>
+            <p class="product-card__desc">Piedmont hazelnuts folded into smooth milk chocolate praline.</p>
+            <p class="product-card__price">$28.00</p>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card reveal" aria-label="Ruby Chocolate Delight">
+          <div class="product-card__image-wrapper">
+            <img
+              class="product-card__image"
+              src="https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=500&q=80"
+              alt="Ruby Chocolate Delight assortment"
+              loading="lazy"
+            >
+            <span class="product-card__badge">Limited</span>
+            <div class="product-card__quick-add">
+              <button class="btn btn--primary" aria-label="Add Ruby Chocolate Delight to cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-card__info">
+            <p class="product-card__category">Limited Edition</p>
+            <h3 class="product-card__name">Ruby Chocolate Delight</h3>
+            <p class="product-card__desc">Naturally pink ruby cacao with bright berry undertones.</p>
+            <p class="product-card__price">$36.00</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       LUXURY CTA SECTION
+       ============================ -->
+  <section class="cta" id="cta" aria-label="Explore Collection">
+    <div class="container">
+      <div class="cta__content reveal">
+        <p class="section-label">Experience Luxury</p>
+        <h2>Indulge in Exceptional Chocolate</h2>
+        <p>Experience handcrafted flavors curated for the most refined palates. From single-origin bars to exquisite truffle collections, discover chocolate as it was meant to be.</p>
+        <a href="#products" class="btn btn--primary">Explore Collection</a>
+
+        <form class="cta__newsletter" aria-label="Newsletter Signup" onsubmit="return false;">
+          <input type="email" placeholder="Enter your email for exclusive offers" aria-label="Email address for newsletter" required>
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Column 1 — Brand -->
+        <div>
+          <p class="footer__brand-name">Maison <span>Cacao</span></p>
+          <p class="footer__brand-desc">
+            Artisan chocolate handcrafted with passion since 1897. Every piece is a celebration of origin, craft, and the pursuit of perfection.
+          </p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Pinterest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Twitter / X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2 — Shop -->
+        <div>
+          <h4 class="footer__column-title">Shop</h4>
+          <a href="#" class="footer__link">All Chocolates</a>
+          <a href="#" class="footer__link">Gift Boxes</a>
+          <a href="#" class="footer__link">Seasonal Collection</a>
+          <a href="#" class="footer__link">Subscriptions</a>
+        </div>
+
+        <!-- Column 3 — Customer Care -->
+        <div>
+          <h4 class="footer__column-title">Customer Care</h4>
+          <a href="#" class="footer__link">Shipping & Delivery</a>
+          <a href="#" class="footer__link">Returns & Exchanges</a>
+          <a href="#" class="footer__link">FAQ</a>
+          <a href="#" class="footer__link">Contact Us</a>
+        </div>
+
+        <!-- Column 4 — Connect -->
+        <div>
+          <h4 class="footer__column-title">Connect</h4>
+          <a href="#" class="footer__link">Instagram</a>
+          <a href="#" class="footer__link">Pinterest</a>
+          <a href="#" class="footer__link">Twitter / X</a>
+          <a href="#" class="footer__link">Our Journal</a>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 Maison Cacao. All rights reserved. Crafted with passion.</p>
+        <div class="footer__payments">
+          <span class="footer__payment-icon">Visa</span>
+          <span class="footer__payment-icon">Mastercard</span>
+          <span class="footer__payment-icon">Amex</span>
+          <span class="footer__payment-icon">PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
