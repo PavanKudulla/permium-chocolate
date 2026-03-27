@@ -21,7 +21,7 @@ const Hero = () => {
     const context = canvas.getContext('2d');
     if (!context) return;
 
-    const frameCount = 40;
+    const frameCount = 240;
     const currentFrame = (index: number) => {
       const paddedIndex = index.toString().padStart(3, '0');
       return `/hero-animations/ezgif-frame-${paddedIndex}.jpg`;
@@ -55,8 +55,8 @@ const Hero = () => {
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: "+=500%", // Increased from 200% to slow down the scroll relative to user action
-          scrub: 1,      // Increased scrub for smoother interpolation
+          end: "+=600%", // Longer scroll for more frames
+          scrub: 1.5,    // Slightly increased scrub for smoother interpolation over more frames
           pin: true,
         },
         onUpdate: () => render(airpods.frame)
@@ -74,16 +74,19 @@ const Hero = () => {
     }, containerRef);
 
     function render(frameIndex: number) {
-      const img = images[Math.max(0, Math.min(frameIndex - 1, frameCount - 1))];
-      if (img && img.complete) {
-        context!.clearRect(0, 0, canvas!.width, canvas!.height);
+      const img = images[Math.max(0, Math.min(Math.round(frameIndex) - 1, frameCount - 1))];
+      if (img && img.complete && canvasRef.current) {
+        context!.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
         
+        // Hardware accelerated bilinear usually looks sharpest for this
+        context!.imageSmoothingEnabled = true;
+
         // draw object-fit scale-down / cover
-        const hRatio = canvas!.width / img.width;
-        const vRatio = canvas!.height / img.height;
+        const hRatio = canvasRef.current.width / img.width;
+        const vRatio = canvasRef.current.height / img.height;
         const ratio  = Math.max(hRatio, vRatio);
-        const centerShift_x = (canvas!.width - img.width * ratio) / 2;
-        const centerShift_y = (canvas!.height - img.height * ratio) / 2;  
+        const centerShift_x = (canvasRef.current.width - img.width * ratio) / 2;
+        const centerShift_y = (canvasRef.current.height - img.height * ratio) / 2;  
         
         context!.drawImage(img, 0, 0, img.width, img.height,
                            centerShift_x, centerShift_y, img.width * ratio, img.height * ratio);  
@@ -91,8 +94,19 @@ const Hero = () => {
     }
     
     const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      if (!canvasRef.current) return;
+      
+      // Let CSS handle the layout dimension smoothly without inline constraints
+      canvasRef.current.style.width = '100%';
+      canvasRef.current.style.height = '100%';
+      
+      const rect = canvasRef.current.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      
+      // Exactly match the physical screen pixels
+      canvasRef.current.width = rect.width * dpr;
+      canvasRef.current.height = rect.height * dpr;
+
       render(airpods.frame);
     };
     
